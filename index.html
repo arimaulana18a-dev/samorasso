@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RM Padang Samoraso Gresik</title>
+  <style>
+    :root {
+      --primary: #7b2426;
+      --dark: #441416;
+      --gold: #e4b56c;
+      --ink: #211b19;
+      --muted: #716b67;
+      --bg: #faf9f7;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    html.drawer-locked,
+    html.drawer-locked body {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #d78b2e; outline-offset: 3px; }
+
+    .wrap { width: min(1160px, 92%); margin: auto; }
+
+    /* Header: transparan di paling atas, berubah putih saat di-scroll */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: transparent;
+      box-shadow: none;
+      transition: background-color .24s ease, box-shadow .24s ease;
+    }
+    .header.menu-active {
+      z-index: 60;
+      background: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .header:not(.scrolled) .brand { color: #fff; }
+    .header:not(.scrolled) nav a { color: rgba(255, 255, 255, .92); }
+    .header:not(.scrolled) nav a:hover { color: var(--gold); }
+    .header:not(.scrolled) #hamburger { color: #fff; }
+
+    .header.scrolled {
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 4px 20px rgba(33, 27, 25, .08);
+    }
+    .header.scrolled .brand { color: var(--primary); }
+    .header.scrolled nav a { color: var(--ink); }
+    .header.scrolled nav a:hover { color: var(--primary); }
+    .header.scrolled #hamburger { color: var(--primary); }
+
+    .nav {
+      position: relative;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--primary);
+      font-size: 21px;
+      line-height: 1;
+      transition: color .2s ease;
+      z-index: 2;
+    }
+    .brand small {
+      display: block;
+      font-size: 8px;
+      letter-spacing: 1.1px;
+      margin-top: 5px;
+    }
+    .mark { font-size: 38px; line-height: 1; color: var(--gold); }
+
+    /* Mode desktop: navigasi di tengah, tanpa icon */
+    nav {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color .2s ease;
+    }
+    .nav-icon { display: none; }
+    .nav-drawer-footer { display: none; }
+
+    #hamburger { display: none; }
+
+    .hero {
+      position: relative;
+      min-height: 520px;
+      padding-top: 78px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #392b20;
+      color: #fff;
+      text-align: center;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 9, 6, .52) 0%, rgba(27, 16, 11, .74) 55%, rgba(27, 16, 11, .84) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+      padding: 55px 20px;
+    }
+    .eyebrow, .heading span, .promo-banner span {
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1.4px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: var(--gold); }
+    h1 {
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: 1.05;
+      margin: 12px 0 18px;
+      letter-spacing: -2px;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, .35);
+    }
+    .hero p {
+      font-size: 17px;
+      color: #f2e9df;
+      margin: 0 auto 28px;
+      max-width: 610px;
+    }
+
+    /* Liquid Glass CTA: Jelajahi Menu */
+    .liquid-glass {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .09) 55%, rgba(228, 181, 108, .22) 100%);
+      border: 1px solid rgba(255, 255, 255, .48);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .65),
+        inset 0 -1px 2px rgba(255, 255, 255, .14),
+        0 12px 30px rgba(0, 0, 0, .28);
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, .36) 48%, transparent 75%);
+      transform: translateX(-130%);
+      transition: transform .65s ease;
+      pointer-events: none;
+    }
+    .liquid-glass:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, .75);
+      background: linear-gradient(135deg, rgba(255, 255, 255, .36) 0%, rgba(255, 255, 255, .14) 55%, rgba(228, 181, 108, .3) 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .8),
+        0 16px 36px rgba(0, 0, 0, .34);
+    }
+    .liquid-glass:hover::before { transform: translateX(130%); }
+    .liquid-glass:active { transform: translateY(0) scale(.98); }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { background: var(--dark); }
+
+    .section { padding: 76px 0; }
+    .heading { text-align: center; margin-bottom: 34px; }
+    .heading h2, .promo-banner h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      margin: 7px 0 8px;
+      letter-spacing: -1px;
+    }
+    .heading p, .profile p { color: var(--muted); margin: 0; }
+    .filters { display: flex; justify-content: center; gap: 8px; margin-top: 17px; }
+    .filters button {
+      border: 0;
+      background: #eee9e4;
+      border-radius: 6px;
+      padding: 9px 16px;
+      color: var(--ink);
+    }
+    .filters button.active { background: var(--primary); color: #fff; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 25px; }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      background: #fff;
+      border: 1px solid #eee9e3;
+      border-radius: 10px;
+      padding: 9px;
+      color: inherit;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .menu-item:hover { transform: translateY(-3px); box-shadow: 0 7px 20px #39201816; }
+    .menu-item img { width: 36%; aspect-ratio: 1.15; object-fit: cover; border-radius: 7px; }
+    .menu-item strong { display: block; color: var(--primary); font-size: 17px; line-height: 1.2; }
+    .menu-item small { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .price { font-size: 13px; font-weight: 700; color: var(--dark); margin-top: 5px; }
+
+    /* Profil / Tentang Kami dengan background semi-blur + sosmed */
+    .profile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid #e8dfd5;
+      text-align: center;
+      padding: 78px 24px;
+      color: #fff;
+      background: #2b1814;
+    }
+    .profile-bg {
+      position: absolute;
+      inset: -18px;
+      background: url("assets/samoraso-bg.jpg") center / cover no-repeat;
+      filter: blur(7px) saturate(1.08);
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .profile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(33, 15, 13, .78), rgba(68, 20, 22, .72));
+      pointer-events: none;
+    }
+    .profile-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: auto;
+    }
+    .profile .heading { margin-bottom: 14px; }
+    .profile .heading span { color: var(--gold); }
+    .profile .heading h2 { color: #fff; }
+    .profile p {
+      max-width: 680px;
+      margin: auto;
+      color: rgba(250, 244, 238, .92);
+      font-size: 16px;
+    }
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .social-link:hover {
+      transform: translateY(-2px);
+      background: rgba(228, 181, 108, .25);
+      border-color: var(--gold);
+    }
+    .social-link svg { display: block; width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
+
+    /* Testimoni: marquee otomatis kanan -> kiri */
+    .reviews-marquee {
+      position: relative;
+      overflow: hidden;
+      padding: 6px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    }
+    .reviews-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: reviewsMarquee 52s linear infinite;
+      will-change: transform;
+    }
+    .reviews-marquee:hover .reviews-track,
+    .reviews-marquee:focus-within .reviews-track {
+      animation-play-state: paused;
+    }
+    .review {
+      flex: 0 0 clamp(260px, 31vw, 350px);
+      background: #fff;
+      border: 1px solid #e9e3dc;
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .stars { color: #bd8129; letter-spacing: 2px; }
+    .review p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+    @keyframes reviewsMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reviews-track { animation: none; flex-wrap: wrap; width: auto; }
+    }
+
+    .articles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .article { background: #fff; border: 1px solid #e9e3dc; border-radius: 10px; overflow: hidden; }
+    .article p { color: var(--muted); font-size: 14px; }
+
+    .promo-banner {
+      background: #f2e6d5;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 30px 40px;
+      gap: 25px;
+    }
+    .promo-banner img { width: 35%; max-width: 310px; border-radius: 12px; }
+    .promo-banner p { color: var(--muted); }
+
+    .article img { width: 100%; height: 180px; object-fit: cover; }
+    .article-body { padding: 17px; }
+    .article h3 { margin: 3px 0; color: var(--primary); }
+    .article button, .footer-link { border: 0; background: none; color: var(--primary); padding: 0; font-weight: 700; }
+    .article small { color: var(--muted); }
+
+    /* Footer dengan background gambar Padang semi gelap transparan */
+    footer {
+      position: relative;
+      overflow: hidden;
+      background: var(--dark);
+      color: #f9eee1;
+      padding: 56px 0 22px;
+    }
+    .footer-bg {
+      position: absolute;
+      inset: 0;
+      background: url("assets/nasi-padang.svg") center / cover no-repeat;
+      opacity: .24;
+      filter: blur(2px) saturate(1.1);
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    footer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(28, 7, 9, .76) 0%, rgba(44, 10, 12, .86) 100%);
+      pointer-events: none;
+    }
+    footer > .wrap,
+    footer > .copyright {
+      position: relative;
+      z-index: 1;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.4fr 1.6fr; gap: 24px; }
+    .footer-grid .brand { color: #fff; }
+    .footer-grid h3 { font-size: 15px; margin: 0 0 10px; }
+    .footer-grid p, .footer-grid a:not(.brand) { font-size: 13px; color: #e2c9c0; }
+    .footer-grid a:not(.brand) { display: block; margin: 5px 0; }
+    .footer-link { color: var(--gold); }
+    .footer-phone {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px !important;
+      color: var(--gold) !important;
+      font-weight: 700;
+    }
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .footer-socials a {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .28);
+      color: #fff !important;
+      margin: 0 !important;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .footer-socials a:hover {
+      transform: translateY(-2px);
+      background: rgba(228, 181, 108, .28);
+      border-color: var(--gold);
+    }
+    .footer-socials svg { display: block; width: 17px; height: 17px; fill: currentColor; }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #ffffff30;
+      margin: 30px auto 0;
+      padding-top: 15px;
+      font-size: 12px;
+      color: #e2c9c0;
+    }
+
+    .top {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      border: 0;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px #0003;
+      z-index: 15;
+    }
+    dialog {
+      border: 0;
+      border-radius: 14px;
+      padding: 25px;
+      width: min(460px, 92%);
+      color: var(--ink);
+      box-shadow: 0 15px 60px #0004;
+    }
+    dialog::backdrop { background: #0008; }
+    dialog img { width: 100%; max-height: 230px; object-fit: cover; border-radius: 8px; }
+    dialog h2 { color: var(--primary); }
+    .close {
+      position: absolute;
+      right: 12px;
+      top: 10px;
+      border: 0;
+      background: #fff;
+      border-radius: 50%;
+      font-size: 23px;
+      width: 32px;
+      height: 32px;
+    }
+
+    @keyframes drawerEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, -18px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes drawerExit {
+      from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        opacity: 0;
+        transform: translate3d(0, -18px, 0);
+      }
+    }
+
+    @media (max-width: 960px) {
+      nav { gap: 16px; font-size: 13px; }
+      .nav-links { gap: 16px; }
+    }
+
+    @media (max-width: 850px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      nav {
+        position: fixed;
+        inset: 0;
+        left: 0;
+        transform: translate3d(0, -18px, 0);
+        z-index: 50;
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: stretch;
+        gap: 0;
+        padding: 86px 22px 24px;
+        background: rgba(34, 10, 12, .98);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        white-space: normal;
+        opacity: 0;
+        pointer-events: none;
+        will-change: opacity, transform;
+      }
+      nav.open {
+        display: flex;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0);
+        animation: drawerEnter .28s cubic-bezier(.22, 1, .36, 1) both;
+      }
+      nav.closing {
+        display: flex;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(0, -18px, 0);
+        animation: drawerExit .22s ease both;
+      }
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .nav-links a {
+        color: #fff !important;
+        font-size: 19px;
+        font-weight: 700;
+        padding: 13px 16px;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+        border-radius: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+        transition: background .18s ease, color .18s ease;
+      }
+      .nav-icon { display: block; width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; color: var(--gold); }
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, .1);
+        color: var(--gold) !important;
+      }
+
+      .nav-drawer-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, .18);
+        color: #f4e6dc;
+        font-size: 13px;
+      }
+      .nav-drawer-footer .drawer-socials {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+      .nav-drawer-footer .drawer-socials a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        flex: 0 0 44px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 1px solid rgba(255, 255, 255, .28) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .28) !important;
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, .12);
+        color: #fff !important;
+        box-sizing: border-box;
+      }
+      .nav-drawer-footer .drawer-socials a:hover {
+        background: rgba(228, 181, 108, .28);
+        border-color: var(--gold) !important;
+        color: var(--gold) !important;
+      }
+      .nav-drawer-footer .drawer-socials svg {
+        display: block;
+        width: 19px;
+        height: 19px;
+        flex: 0 0 19px;
+        fill: currentColor;
+      }
+      .drawer-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+      .drawer-meta a {
+        display: inline-flex !important;
+        align-items: center;
+        width: fit-content !important;
+        padding: 0 !important;
+        border: 0 !important;
+        font-size: 14px !important;
+        color: var(--gold) !important;
+      }
+
+      #hamburger {
+        position: relative;
+        z-index: 70;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .14);
+        font-size: 24px;
+        color: var(--primary);
+        margin-left: auto;
+        transition: background .2s ease, color .2s ease;
+      }
+      .header.menu-active #hamburger {
+        color: #fff !important;
+        background: rgba(255, 255, 255, .2);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 20px;
+      }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-address { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 560px) {
+      .brand { font-size: 16px; }
+      .mark { font-size: 28px; }
+      .nav { gap: 7px; height: 66px; }
+      .hero { min-height: 440px; padding-top: 66px; }
+      .section { padding: 48px 0; }
+      .profile { padding: 54px 18px; border-radius: 14px; }
+      .review { flex-basis: 80vw; }
+      .articles { grid-template-columns: 1fr; }
+      .promo-banner { padding: 22px; flex-direction: column-reverse; align-items: start; }
+      .promo-banner img { width: 100%; }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 16px;
+      }
+      .heading { margin-bottom: 24px; }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-items: stretch;
+      }
+      .menu-item {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        overflow: hidden;
+        min-width: 0;
+      }
+      .menu-item img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 0;
+      }
+      .menu-item > span {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 10px;
+      }
+      .menu-item strong { font-size: 15px; }
+      .menu-item small { font-size: 12px; line-height: 1.4; }
+      .menu-item .price { margin-top: auto; padding-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="siteHeader">
+    <div class="nav wrap">
+      <a class="brand" href="#home">
+        <span class="mark">⌂</span>
+        <span>SAMORASO<small>RUMAH MAKAN PADANG</small></span>
+      </a>
+      <button id="hamburger" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      <nav id="nav">
+        <div class="nav-links">
+          <a href="#home">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/></svg>
+            <span>Home</span>
+          </a>
+          <a href="#profil">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-4.5 0-8.25 2.25-8.25 5.25V21h16.5v-1.5c0-3-3.75-5.25-8.25-5.25Z"/></svg>
+            <span>Profil</span>
+          </a>
+          <a href="#menu">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h2v7.5a2.5 2.5 0 0 1-2 2.45V21H5v-8.05A2.5 2.5 0 0 1 3 10.5V3h2v5h2V3Zm8 0h2v18h-2v-7.5h-2V8a5 5 0 0 1 2-5Z"/></svg>
+            <span>Menu</span>
+          </a>
+          <a href="#promo">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.18A3 3 0 0 0 15 3a3 3 0 0 0-3 2.18A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3h20V9a2 2 0 0 0-2-2ZM3 14v7a1 1 0 0 0 1 1h7v-8H3Zm10 8h7a1 1 0 0 0 1-1v-7h-8v8Z"/></svg>
+            <span>Promo</span>
+          </a>
+          <a href="#artikel">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 4v2h10V8H6Zm0 4v2h10v-2H6Zm0 4v2h6v-2H6Z"/></svg>
+            <span>Artikel</span>
+          </a>
+          <a href="#kontak">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.24 1L6.6 10.8Z"/></svg>
+            <span>Kontak</span>
+          </a>
+        </div>
+
+        <div class="nav-drawer-footer">
+          <div class="drawer-socials" aria-label="Sosial media">
+            <a href="https://www.tiktok.com/@renderstudio07" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.13V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.1 15.68a6.34 6.34 0 0 0 10.86 4.43v-7.16a8.27 8.27 0 0 0 4.84 1.55V11.5a4.85 4.85 0 0 1-2.84-.91V6.69h3.63Z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/renderstudio07/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@mocharimaulana" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.02V8.98L15.2 12 10 15.02Z"/></svg>
+            </a>
+          </div>
+          <div class="drawer-meta">
+            <span>Jl. Panglima Sudirman No.50, Sumberrejo, Pulopancikan, Kec. Gresik, Kabupaten Gresik, Jawa Timur 61111</span>
+            <a href="tel:089607097028">0896-0709-7028</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="assets/hero-bg.mp4" type="video/mp4">
+      </video>
+      <div class="hero-content">
+        <span class="eyebrow">CITA RASA MINANG</span>
+        <h1>RM Padang Samoraso Gresik</h1>
+        <p>Hidangan khas Minangkabau dengan rempah pilihan, disajikan hangat untuk menemani setiap momen bersama keluarga.</p>
+        <a class="liquid-glass" href="#menu">Jelajahi Menu →</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="menu">
+      <div class="heading">
+        <span>Pilihan</span>
+        <h2>Menu Spesial</h2>
+        <p>Berikut menu yang kami sajikan di restoran kami</p>
+        <div class="filters">
+          <button class="active" data-filter="all">★ Best Seller</button>
+          <button data-filter="promo">✦ Promo</button>
+        </div>
+      </div>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <div class="wrap">
+      <section class="section profile" id="profil">
+        <div class="profile-bg" aria-hidden="true"></div>
+        <div class="profile-inner">
+          <div class="heading">
+            <span>Tentang Kami</span>
+            <h2>Rasa yang Selalu Dirindukan</h2>
+          </div>
+          <p>Samoraso menghadirkan masakan Padang dengan bumbu rempah yang kaya. Dari rendang hingga gulai, setiap hidangan dibuat untuk dinikmati bersama.</p>
+          <div class="socials" aria-label="Media sosial RM Padang Samoraso Gresik">
+            <a class="social-link" href="https://www.tiktok.com/@renderstudio07" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.13V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.1 15.68a6.34 6.34 0 0 0 10.86 4.43v-7.16a8.27 8.27 0 0 0 4.84 1.55V11.5a4.85 4.85 0 0 1-2.84-.91V6.69h3.63Z"/></svg>
+              <span>TikTok</span>
+            </a>
+            <a class="social-link" href="https://www.instagram.com/renderstudio07/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a class="social-link" href="https://www.youtube.com/@mocharimaulana" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.02V8.98L15.2 12 10 15.02Z"/></svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section wrap" id="testimoni">
+      <div class="heading">
+        <span>Testimoni</span>
+        <h2>Apa Kata Mereka?</h2>
+        <p>Contoh ulasan pelanggan</p>
+      </div>
+      <div class="reviews-marquee" id="reviewsMarquee">
+        <div class="reviews-track" id="reviewsTrack"></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="promo">
+      <div class="promo-banner">
+        <div>
+          <span>Promo Samoraso</span>
+          <h2>Paket Makan Bersama</h2>
+          <p>Temukan pilihan menu untuk keluarga. Promo ini merupakan contoh desain.</p>
+          <button class="btn" id="showPromo">Lihat Menu Promo</button>
+        </div>
+        <img src="assets/nasi-padang.svg" alt="Ilustrasi nasi Padang">
+      </div>
+    </section>
+
+    <section class="section wrap" id="artikel">
+      <div class="heading">
+        <span>Artikel</span>
+        <h2>Berita Terkini</h2>
+        <p>Informasi dan cerita dari Samoraso</p>
+      </div>
+      <div class="articles" id="articles"></div>
+    </section>
+  </main>
+
+  <footer id="kontak">
+    <div class="footer-bg" aria-hidden="true"></div>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <div class="brand"><span class="mark">⌂</span><span>SAMORASO<small>RUMAH MAKAN PADANG</small></span></div>
+        <p>Cita rasa Minang dalam setiap hidangan.</p>
+        <div class="footer-socials" aria-label="Sosial media Samoraso">
+          <a href="https://www.tiktok.com/@renderstudio07" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.13V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.1 15.68a6.34 6.34 0 0 0 10.86 4.43v-7.16a8.27 8.27 0 0 0 4.84 1.55V11.5a4.85 4.85 0 0 1-2.84-.91V6.69h3.63Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/renderstudio07/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@mocharimaulana" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.02V8.98L15.2 12 10 15.02Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-menu">
+        <h3>Menu</h3>
+        <a href="#profil">Profil</a>
+        <a href="#menu">Menu</a>
+        <a href="#promo">Promo</a>
+        <a href="#artikel">Artikel</a>
+      </div>
+      <div class="footer-contact">
+        <h3>Kontak</h3>
+        <p>Hubungi kami untuk informasi pesanan.</p>
+        <a class="footer-phone" href="tel:089607097028">0896-0709-7028</a>
+        <button class="footer-link" id="contact">Info pemesanan</button>
+      </div>
+      <div class="footer-address">
+        <h3>Alamat</h3>
+        <p>Jl. Panglima Sudirman No.50, Sumberrejo, Pulopancikan, Kec. Gresik, Kabupaten Gresik, Jawa Timur 61111</p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 RM Padang Samoraso Gresik</div>
+  </footer>
+
+  <dialog id="detail">
+    <button class="close" aria-label="Tutup">×</button>
+    <div id="detailContent"></div>
+  </dialog>
+  <button class="top" aria-label="Kembali ke atas">↑</button>
+
+  <script>
+    const menu = [
+      ['Rendang', 'rendang', 'Daging sapi dengan rempah khas Minang', 35000, true],
+      ['Ayam Pop', 'ayam-pop', 'Ayam lembut dengan sambal khas', 25000, false],
+      ['Gulai Ayam', 'gulai-ayam', 'Ayam dalam kuah gulai rempah', 25000, true],
+      ['Sate Padang', 'sate-padang', 'Sate dengan kuah bumbu khas', 30000, false],
+      ['Dendeng Balado', 'dendeng', 'Dendeng sapi dengan sambal merah', 35000, true],
+      ['Telur Balado', 'telur-balado', 'Telur dengan sambal balado', 15000, false],
+      ['Ikan Bakar', 'ikan-bakar', 'Ikan bakar bumbu rempah', 32000, false],
+      ['Gulai Tunjang', 'gulai-tunjang', 'Kikil sapi kuah gulai', 30000, false],
+      ['Ayam Balado', 'ayam-balado', 'Ayam dengan sambal merah', 25000, true],
+      ['Nasi Padang Komplit', 'nasi-padang', 'Nasi dan lauk pilihan Samoraso', 40000, true],
+      ['Sayur Nangka', 'sayur-nangka', 'Nangka muda kuah santan', 12000, false],
+      ['Perkedel', 'perkedel', 'Perkedel kentang khas Padang', 10000, false]
+    ];
+    const reviews = [
+      ['Rina', 'Makanannya enak, bumbu rendangnya terasa sekali.'],
+      ['Dimas', 'Pilihan lauk banyak dan cocok untuk makan keluarga.'],
+      ['Siti', 'Gulai ayamnya gurih, ingin datang lagi.'],
+      ['Andi', 'Nasi Padang komplitnya mengenyangkan.'],
+      ['Nadia', 'Dendeng baladonya favorit saya.'],
+      ['Fajar', 'Sajian hangat dan rasa rempahnya mantap.']
+    ];
+    const articles = [
+      ['Mengenal Rendang Minangkabau', 'rendang', 'Rendang dimasak perlahan bersama santan dan aneka rempah hingga bumbunya meresap.'],
+      ['Nikmati Paket Makan Bersama', 'nasi-padang', 'Pilih aneka lauk khas Padang untuk dinikmati bersama keluarga dan teman.'],
+      ['Ragam Lauk Khas Padang', 'gulai-ayam', 'Dari gulai ayam hingga dendeng balado, setiap lauk memiliki karakter rasa tersendiri.']
+    ];
+
+    const $ = id => document.getElementById(id);
+    const rupiah = n => 'Rp' + n.toLocaleString('id-ID');
+    const grid = $('menuGrid');
+    const siteHeader = $('siteHeader');
+    const navEl = $('nav');
+    const hamburgerEl = $('hamburger');
+    let cart = [];
+    let closeTimer = null;
+
+    function syncHeaderScroll() {
+      const navOpen = navEl.classList.contains('open');
+      siteHeader.classList.toggle('scrolled', !navOpen && window.scrollY > 40);
+      siteHeader.classList.toggle('menu-active', navOpen);
+      hamburgerEl.textContent = navOpen ? '✕' : '☰';
+    }
+
+    function preventTouchScroll(e) {
+      if ((navEl.classList.contains('open') || navEl.classList.contains('closing')) && !navEl.contains(e.target)) {
+        e.preventDefault();
+      }
+    }
+
+    function setDrawerOpen(open, immediate = false) {
+      const isCurrentlyOpen = navEl.classList.contains('open');
+      if (open && isCurrentlyOpen) return;
+      if (!open && !isCurrentlyOpen && !navEl.classList.contains('closing')) return;
+
+      clearTimeout(closeTimer);
+
+      if (open) {
+        navEl.scrollTop = 0;
+        navEl.classList.remove('closing');
+        void navEl.offsetWidth;
+        navEl.classList.add('open');
+        document.documentElement.classList.add('drawer-locked');
+        hamburgerEl.setAttribute('aria-expanded', 'true');
+        hamburgerEl.setAttribute('aria-label', 'Tutup navigasi');
+        window.addEventListener('touchmove', preventTouchScroll, { passive: false });
+      } else {
+        window.removeEventListener('touchmove', preventTouchScroll);
+        navEl.classList.remove('open');
+        hamburgerEl.setAttribute('aria-expanded', 'false');
+        hamburgerEl.setAttribute('aria-label', 'Buka navigasi');
+
+        if (immediate || window.innerWidth > 850) {
+          navEl.classList.remove('closing');
+          document.documentElement.classList.remove('drawer-locked');
+        } else {
+          navEl.classList.add('closing');
+          closeTimer = setTimeout(() => {
+            navEl.classList.remove('closing');
+            document.documentElement.classList.remove('drawer-locked');
+            syncHeaderScroll();
+          }, 220);
+        }
+      }
+      syncHeaderScroll();
+    }
+
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 850 && (navEl.classList.contains('open') || navEl.classList.contains('closing'))) {
+        setDrawerOpen(false, true);
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navEl.classList.contains('open')) {
+        setDrawerOpen(false);
+      }
+    });
+    syncHeaderScroll();
+
+    function renderMenu(filter = 'all') {
+      grid.innerHTML = '';
+      menu.forEach((m, i) => {
+        if (filter === 'promo' && !m[4]) return;
+        const b = document.createElement('button');
+        b.className = 'menu-item';
+        b.innerHTML = `<img src="assets/${m[1]}.svg" alt=""><span><strong>${m[0]}</strong><small>${m[2]}</small><span class="price">${rupiah(m[3])}${filter === 'promo' ? ' · Promo demo' : ''}</span></span>`;
+        b.addEventListener('click', () => showMenu(i));
+        grid.appendChild(b);
+      });
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    }
+
+    function showMenu(i) {
+      const m = menu[i];
+      $('detailContent').innerHTML = `<img src="assets/${m[1]}.svg" alt="Ilustrasi ${m[0]}"><h2>${m[0]}</h2><p>${m[2]}</p><p><b>${rupiah(m[3])}</b> · Harga contoh</p><button class="btn" id="order">Tambah ke pesanan</button><p id="orderStatus" role="status"></p>`;
+      $('order').onclick = () => {
+        cart.push(m[0]);
+        $('orderStatus').textContent = `Ditambahkan. Total ${cart.length} item dalam pesanan demo.`;
+      };
+      $('detail').showModal();
+    }
+
+    function renderReviewsMarquee() {
+      const track = $('reviewsTrack');
+      const cards = reviews.map(r => `<article class="review"><div class="stars">★★★★★</div><b>${r[0]}</b><p>${r[1]}</p></article>`).join('');
+      track.innerHTML = cards + cards;
+    }
+
+    document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => renderMenu(b.dataset.filter));
+    $('showPromo').onclick = () => { renderMenu('promo'); location.hash = 'menu'; };
+
+    $('articles').innerHTML = articles.map((a, i) => `<article class="article"><img src="assets/${a[1]}.svg" alt="Ilustrasi ${a[0]}"><div class="article-body"><small>Artikel Samoraso</small><h3>${a[0]}</h3><p>${a[2]}</p><button data-article="${i}">Baca selengkapnya →</button></div></article>`).join('');
+    document.querySelectorAll('[data-article]').forEach(b => b.onclick = () => {
+      const a = articles[Number(b.dataset.article)];
+      $('detailContent').innerHTML = `<img src="assets/${a[1]}.svg" alt=""><h2>${a[0]}</h2><p>${a[2]}</p><p>Artikel contoh untuk website RM Padang Samoraso Gresik.</p>`;
+      $('detail').showModal();
+    });
+
+    $('contact').onclick = () => {
+      $('detailContent').innerHTML = `<h2>Pesanan Demo</h2><p>${cart.length ? cart.join(', ') : 'Belum ada item dalam pesanan.'}</p><p>Telepon: <a href="tel:089607097028"><b>0896-0709-7028</b></a><br>Alamat: Jl. Panglima Sudirman No.50, Sumberrejo, Pulopancikan, Kec. Gresik, Kabupaten Gresik, Jawa Timur 61111.</p><button class="btn" id="clearCart">Kosongkan pesanan</button>`;
+      $('detail').showModal();
+      $('clearCart').onclick = () => { cart = []; $('detail').close(); };
+    };
+
+    $('detail').querySelector('.close').onclick = () => $('detail').close();
+    $('detail').addEventListener('click', e => { if (e.target === $('detail')) $('detail').close(); });
+
+    hamburgerEl.onclick = () => {
+      setDrawerOpen(!navEl.classList.contains('open'));
+    };
+
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', e => {
+        const targetId = a.getAttribute('href');
+        if (targetId && targetId.startsWith('#') && navEl.classList.contains('open')) {
+          e.preventDefault();
+          const targetEl = document.querySelector(targetId);
+          setDrawerOpen(false);
+          requestAnimationFrame(() => {
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+          });
+        }
+      });
+    });
+
+    document.querySelector('.top').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    renderMenu();
+    renderReviewsMarquee();
+  </script>
+</body>
+</html>
