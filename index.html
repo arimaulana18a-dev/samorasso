@@ -897,8 +897,8 @@
   <header class="header" id="siteHeader">
     <div class="nav wrap">
       <a class="brand" href="#home">
-        <img class="mark-logo" src="sr.png" alt="Logo Rumah Gadang SR samorasso">
-        <span>samorasso<small>RUMAH MAKAN PADANG</small></span>
+        <img class="mark-logo" src="sr.png" alt="Logo Rumah Padang SR samorasso">
+        <span>SAMORASSO<small>RUMAH MAKAN PADANG</small></span>
       </a>
       <button id="hamburger" aria-label="Buka navigasi" aria-expanded="false">☰</button>
       <nav id="nav">
@@ -1049,7 +1049,7 @@
       <div class="footer-brand">
         <div class="brand">
           <img class="mark-logo" src="sr.png" alt="Logo Rumah Gadang SR samorasso">
-          <span>samorasso<small>RUMAH MAKAN PADANG</small></span>
+          <span>SAMORASSO<small>RUMAH MAKAN PADANG</small></span>
         </div>
         <p>Cita rasa Minang dalam setiap hidangan.</p>
         <div class="footer-socials" aria-label="Sosial media samorasso">
@@ -1273,10 +1273,10 @@
     document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => renderMenu(b.dataset.filter));
     $('showPromo').onclick = () => { renderMenu('promo'); location.hash = 'menu'; };
 
-    articlesEl.innerHTML = articles.map((a, i) => `<article class="article"><img src="${a[1]}.svg" alt="Ilustrasi ${a[0]}"><div class="article-body"><small>Artikel samorasso</small><h3>${a[0]}</h3><p>${a[2]}</p><button data-article="${i}">Baca selengkapnya →</button></div></article>`).join('');
+    articlesEl.innerHTML = articles.map((a, i) => `<article class="article"><img src="rendang.jpg" alt="Ilustrasi ${a[0]}"><div class="article-body"><small>Artikel samorasso</small><h3>${a[0]}</h3><p>${a[2]}</p><button data-article="${i}">Baca selengkapnya →</button></div></article>`).join('');
     document.querySelectorAll('[data-article]').forEach(b => b.onclick = () => {
       const a = articles[Number(b.dataset.article)];
-      $('detailContent').innerHTML = `<img src="${a[1]}.svg" alt=""><h2>${a[0]}</h2><p>${a[2]}</p><p>Artikel contoh untuk website RM Padang samorasso Gresik.</p>`;
+      $('detailContent').innerHTML = `<img src="rendang.jpg" alt=""><h2>${a[0]}</h2><p>${a[2]}</p><p>Artikel contoh untuk website RM Padang samorasso Gresik.</p>`;
       $('detail').showModal();
     });
 
