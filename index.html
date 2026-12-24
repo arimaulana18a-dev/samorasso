@@ -1219,7 +1219,7 @@
         const b = document.createElement('button');
         b.className = 'menu-item';
         b.style.setProperty('--i', idx++);
-        b.innerHTML = `<img src="${m[1]}.svg" alt=""><span><strong>${m[0]}</strong><small>${m[2]}</small><span class="price">${rupiah(m[3])}${filter === 'promo' ? ' · Promo demo' : ''}</span></span>`;
+        b.innerHTML = `<img src="laukpadang.jpg" alt=""><span><strong>${m[0]}</strong><small>${m[2]}</small><span class="price">${rupiah(m[3])}${filter === 'promo' ? ' · Promo demo' : ''}</span></span>`;
         b.addEventListener('click', () => showMenu(i));
         grid.appendChild(b);
       });
@@ -1228,7 +1228,7 @@
 
     function showMenu(i) {
       const m = menu[i];
-      $('detailContent').innerHTML = `<img src="${m[1]}.svg" alt="Ilustrasi ${m[0]}"><h2>${m[0]}</h2><p>${m[2]}</p><p><b>${rupiah(m[3])}</b> · Harga contoh</p><button class="btn" id="order">Tambah ke pesanan</button><p id="orderStatus" role="status"></p>`;
+      $('detailContent').innerHTML = `<img src="laukpadang.jpg" alt="Ilustrasi ${m[0]}"><h2>${m[0]}</h2><p>${m[2]}</p><p><b>${rupiah(m[3])}</b> · Harga contoh</p><button class="btn" id="order">Tambah ke pesanan</button><p id="orderStatus" role="status"></p>`;
       $('order').onclick = () => {
         cart.push(m[0]);
         $('orderStatus').textContent = `Ditambahkan. Total ${cart.length} item dalam pesanan demo.`;
